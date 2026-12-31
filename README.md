@@ -4,7 +4,7 @@ Host your music on your own Linux server and listen from a web browser or the Ca
 
 ## Install on Linux
 
-Check [Releases](https://github.com/bretdstudio/casto-releases/releases) for a published version before running the command below. The installer link becomes active with the first stable release.
+This command installs the [latest public release](https://github.com/bretdstudio/casto-releases/releases/latest).
 
 You'll need a Linux server with an Intel or AMD 64-bit processor or an ARM64 processor, Docker Engine, Docker Compose v2, and curl. Run the command as a user who can access Docker.
 
@@ -21,5 +21,13 @@ The command downloads the [latest installer](https://github.com/bretdstudio/cast
 3. Once signed in, browse the available folders and select **Scan this folder**. You can choose later in **Preferences → Administration → Library**.
 
 The installer makes `~/casto/music` and common music directories available read-only. For music stored elsewhere, add a read-only Docker mount under `/music` and recreate the container. Casto waits for your selection before scanning.
+
+## Playlists and tags
+
+Each listener has their own playlists and custom album tags. In the web player, choose **Playlists → New playlist** to add songs and arrange their order. Choose **Tags → New tag** to group albums, or use the tag button on an album. Automatic genres appear separately below your personal tags.
+
+Open a collection and select **Edit playlist** or **Edit tag** to rename it, change its contents or delete it. Deleting a collection leaves your music files intact.
+
+## Remote access
 
 Keep the server on your local network unless you have configured secure remote access.
