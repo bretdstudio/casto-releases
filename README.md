@@ -6,7 +6,7 @@ Host your music on your own Linux server and listen from a web browser or the Ca
 
 This command installs the [latest public release](https://github.com/bretdstudio/casto-releases/releases/latest).
 
-You'll need a Linux server with an Intel or AMD 64-bit processor or an ARM64 processor, Docker Engine, Docker Compose v2, and curl. Run the command as a user who can access Docker.
+You'll need a Linux server with an Intel or AMD 64-bit processor or an ARM64 processor, Docker Engine, Docker Compose v2, and curl. Run the command as a regular user with access to Docker and read access to your music.
 
 ```bash
 curl -fsSL https://github.com/bretdstudio/casto-releases/releases/latest/download/install.sh | bash
@@ -20,7 +20,23 @@ The command downloads the [latest installer](https://github.com/bretdstudio/cast
 2. Enter the one-time setup code, name your server and create the owner account. Keep the code private.
 3. Once signed in, browse the available folders and select **Scan this folder**. You can choose later in **Preferences → Administration → Library**.
 
-The installer makes `~/casto/music` and common music directories available read-only. For music stored elsewhere, add a read-only Docker mount under `/music` and recreate the container. Casto waits for your selection before scanning.
+### USB drives and other folders
+
+Mount the drive on your Linux server. Choose it under **All locations**, use **Browse server**, or paste the full server path, such as `/media/alex/USB Music/Albums`, and select **Open**. Refresh if you just connected the drive. Choose a folder on the drive itself and confirm the scan. If you disconnect it, reconnect it at the same mount point and rescan. Casto checks the mount point, so keep it consistent.
+
+The default installer runs a local helper under the installing account. Only the owner can browse the server and select a library. The helper can list readable folders and pass read-only music and cover files to Casto through a private Unix socket. It skips hidden folders, symlinks, Casto config and cache directories, and the Linux system trees `/dev`, `/sys` and `/proc`. It opens no network ports.
+
+On systemd hosts, check the helper with `systemctl --user status 'casto-storage-*'`. If the installer prints a `loginctl enable-linger` command, run it for availability after logout and reboot. Without systemd, add the startup command printed by the installer to your server's startup tasks. For Docker-only access, replace `| bash` with `| CASTO_STORAGE=0 bash` on first install. In that mode you can browse only the music mount, which defaults to `~/casto/music`.
+
+## Update an existing release installation
+
+Download a database backup from Administration. Run this command as the same Linux user who installed Casto. If you used a custom `CASTO_HOME`, export it again first.
+
+```bash
+curl -fsSL https://github.com/bretdstudio/casto-releases/releases/latest/download/install.sh | bash -s -- --update
+```
+
+Your existing folder selection and Docker mounts stay in place. Open **Preferences → Administration → Library → All locations** to change folders, then choose **Save and rescan**. Changing the path to existing files can affect playlist entries and listener folder restrictions. Installations with a custom `CASTO_MUSIC` stay restricted to that mount unless you explicitly use `| CASTO_STORAGE=1 bash -s -- --update`.
 
 ## Playlists and tags
 
