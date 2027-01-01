@@ -44,6 +44,12 @@ Right-click a track or album in the web player. On a touchscreen, tap **…** or
 
 Owners and administrators can choose **Edit track details**, **Edit album details** or **Change album artwork**. Album edits apply to all tracks shown on that album. Leave a mixed genre field blank to keep each track’s genre. Casto saves shared edits and uploaded covers in the database and leaves the original files unchanged.
 
+## Fix a split album
+
+Casto ignores capitalization and extra spaces in album titles and album artists. If a song has no year, Casto groups it with the only matching dated release. When multiple release years match, the undated songs stay separate so you can choose the right edition.
+
+Owners and administrators can right-click a song and choose **Move to album** or right-click a duplicate album and choose **Merge with another album**. On touchscreens, use **…**. Search by title, artist or year, then check the destination and confirm. The changes apply to everyone. Music files stay in place and personal tags follow merged albums.
+
 ## Playlists and tags
 
 Each listener has their own playlists and custom album tags. In the web player, choose **Playlists → New playlist** to add songs and arrange their order. Choose **Tags → New tag** to group albums, or use the tag button on an album. Automatic genres appear separately below your personal tags.
