@@ -38,6 +38,12 @@ curl -fsSL https://github.com/bretdstudio/casto-releases/releases/latest/downloa
 
 Your existing folder selection and Docker mounts stay in place. Open **Preferences → Administration → Library → All locations** to change folders, then choose **Save and rescan**. Changing the path to existing files can affect playlist entries and listener folder restrictions. Installations with a custom `CASTO_MUSIC` stay restricted to that mount unless you explicitly use `| CASTO_STORAGE=1 bash -s -- --update`.
 
+## Track and album menus
+
+Right-click a track or album in the web player. On a touchscreen, tap **…** or press and hold. With a keyboard, focus a track or album control and press **Shift+F10**. Use the arrow keys to choose an action and **Escape** to dismiss the menu.
+
+Owners and administrators can choose **Edit track details**, **Edit album details** or **Change album artwork**. Album edits apply to all tracks shown on that album. Leave a mixed genre field blank to keep each track’s genre. Casto saves shared edits and uploaded covers in the database and leaves the original files unchanged.
+
 ## Playlists and tags
 
 Each listener has their own playlists and custom album tags. In the web player, choose **Playlists → New playlist** to add songs and arrange their order. Choose **Tags → New tag** to group albums, or use the tag button on an album. Automatic genres appear separately below your personal tags.
