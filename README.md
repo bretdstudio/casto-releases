@@ -26,11 +26,21 @@ Mount the drive on your Linux server. Choose it under **All locations**, use **B
 
 The default installer runs a local helper under the installing account. Only the owner can browse the server and select a library. The helper can list readable folders and pass read-only music and cover files to Casto through a private Unix socket. It skips hidden folders, symlinks, Casto config and cache directories, and the Linux system trees `/dev`, `/sys` and `/proc`. It opens no network ports.
 
-On systemd hosts, check the helper with `systemctl --user status 'casto-storage-*'`. If the installer prints a `loginctl enable-linger` command, run it for availability after logout and reboot. Without systemd, add the startup command printed by the installer to your server's startup tasks. For Docker-only access, replace `| bash` with `| CASTO_STORAGE=0 bash` on first install. In that mode you can browse only the music mount, which defaults to `~/casto/music`.
+On systemd hosts, check the helper with `systemctl --user status 'casto-storage-*'`. If the installer prints a `loginctl enable-linger` command, run it for availability after logout and reboot. Without systemd, add the startup command printed by the installer to your server's startup tasks. To restrict music browsing to the Docker mount, replace `| bash` with `| CASTO_STORAGE=0 bash` on first install. In that mode you can browse only the music mount, which defaults to `~/casto/music`.
 
 ## Update an existing release installation
 
-Download a database backup from Administration. Run this command as the same Linux user who installed Casto. If you used a custom `CASTO_HOME`, export it again first.
+From Casto Server 0.5.0 onward, sign in as the server owner and open **Preferences → Administration → Software updates**. Choose **Check for updates**, review the release notes, then select **Update now → Install and restart**. The page reconnects after the restart.
+
+Casto checks GitHub daily by default. Automatic installation is off. To enable it, select **Install updates automatically**, choose a time in the server’s time zone and save your preferences. A scheduled update can interrupt playback. Casto skips automatic retries of a failed version. You can retry it manually.
+
+The Linux installer runs a separate updater as the installing account. It needs Docker access. Casto communicates over a local socket and does not mount the Docker socket into the web container. The updater checks the latest stable release from this repository, verifies the image against GitHub’s SHA-256 digest and backs up the database before switching versions. If the new server fails its startup checks, it attempts to restore the previous image and database. Check **Update history** for the result.
+
+Backups under `~/casto/updates/backups/` contain account and session data. Keep them private, review disk usage and remove older copies when you no longer need them. Back up your music separately. On systemd hosts you can check the updater with `systemctl --user status 'casto-updater-*'`. If you installed as root, omit `--user`. Without systemd, add the printed startup commands to your server’s startup tasks.
+
+### Upgrading from 0.4.0 or earlier
+
+Use this terminal command once to add web updates. It also works as a manual fallback. Download a database backup from Administration first. Run this command as the same Linux user who installed Casto. If you used a custom `CASTO_HOME`, export it again first.
 
 ```bash
 curl -fsSL https://github.com/bretdstudio/casto-releases/releases/latest/download/install.sh | bash -s -- --update
