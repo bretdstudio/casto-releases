@@ -54,6 +54,14 @@ Right-click a track or album in the web player. On a touchscreen, tap **…** or
 
 Owners and administrators can choose **Edit track details**, **Edit album details** or **Change album artwork**. Album edits apply to all tracks shown on that album. Leave a mixed genre field blank to keep each track’s genre. Casto saves shared edits and uploaded covers in the database and leaves the original files unchanged.
 
+## Find album artwork
+
+As the owner or an administrator, right-click an album and choose **Find album artwork**. On a touchscreen, tap **…** or press and hold. Search by artist and album, select an edition for a larger preview, then choose **Save artwork**. You can also upload a JPEG, PNG or WebP image. From **Edit album details** or **Change album artwork**, choose **Use artwork** and save the editor to commit your changes.
+
+To fill gaps across the library, open **Preferences → Administration → Library → Missing artwork → Review**. Choose **Search all** or open an individual album. Preview a cover and choose **Approve cover**, or skip the album. You can change the search, undo an approval or pause the queue. Choose **Apply approved** to save the selections for all listeners. Keep the review open until you apply them. Unsaved selections are local to that window.
+
+Online searches send the artist and album title to MusicBrainz and request images from the Cover Art Archive and its Internet Archive mirrors. Library scans stay local. The server needs internet access for searches. Availability and image quality vary by release. Saved covers live in the Casto database, survive rescans and are included in database backups. Your music files stay unchanged.
+
 ## Fix a split album
 
 Casto ignores capitalization and extra spaces in album titles and album artists. If a song has no year, Casto groups it with the only matching dated release. When multiple release years match, the undated songs stay separate so you can choose the right edition.
