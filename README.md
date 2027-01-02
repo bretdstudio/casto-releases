@@ -68,6 +68,12 @@ To fill gaps across the library, open **Preferences → Administration → Libra
 
 Online searches send the artist and album title to MusicBrainz and request images from the Cover Art Archive and its Internet Archive mirrors. Library scans stay local. The server needs internet access for searches. Availability and image quality vary by release. Saved covers live in the Casto database, survive rescans and are included in database backups. Your music files stay unchanged.
 
+## Duplicate artist names
+
+The artist list uses **Album artist** and falls back to the song artist when that field is blank. Casto groups differences in capitalization, spacing, common invisible characters and equivalent encodings of accented letters. It displays the most common spelling across the albums you can see. Your files and individual album credits stay unchanged.
+
+If an artist still appears twice, right-click an album from each row and choose **Edit album details**. Compare **Album artist** on both. Differences in punctuation, accents and featured artists are kept separate. To group the albums, use the same album artist on both and keep guest credits in the song’s **Artist** field.
+
 ## Fix a split album
 
 Casto ignores capitalization and extra spaces in album titles and album artists. If a song has no year, Casto groups it with the only matching dated release. When multiple release years match, the undated songs stay separate so you can choose the right edition.
