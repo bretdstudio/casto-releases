@@ -54,6 +54,12 @@ Right-click a track or album in the web player. On a touchscreen, tap **…** or
 
 Owners and administrators can choose **Edit track details**, **Edit album details** or **Change album artwork**. Album edits apply to all tracks shown on that album. Leave a mixed genre field blank to keep each track’s genre. Casto saves shared edits and uploaded covers in the database and leaves the original files unchanged.
 
+## Follow a library scan
+
+Casto shows scan progress below the web player’s toolbar and in **Preferences → Administration**. While Casto looks through folders, it shows how many folders it has checked and how many audio files it has found. Once it knows the total, the bar shows the percentage of files checked, including skipped files. Owners and administrators without folder restrictions can also see the current filename.
+
+You can keep listening, navigate to another view or reload the page during a scan. The completion message lists indexed tracks and any skipped files or removed entries. Open **Administration → Overview** to see the latest result again. **Activity** contains earlier scan messages. If a scan stops, check folder access or reconnect the music drive before trying again.
+
 ## Find album artwork
 
 As the owner or an administrator, right-click an album and choose **Find album artwork**. On a touchscreen, tap **…** or press and hold. Search by artist and album, select an edition for a larger preview, then choose **Save artwork**. You can also upload a JPEG, PNG or WebP image. From **Edit album details** or **Change album artwork**, choose **Use artwork** and save the editor to commit your changes.
