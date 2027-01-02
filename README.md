@@ -82,7 +82,7 @@ Owners and administrators can right-click a song and choose **Move to album** or
 
 ## Playlists and tags
 
-Each listener has their own playlists and custom album tags. In the web player, choose **Playlists → New playlist** to add songs and arrange their order. Choose **Tags → New tag** to group albums, or use the tag button on an album. Automatic genres appear separately below your personal tags.
+Each listener has their own playlists and custom album tags. In the web player, choose **Playlists → New playlist** to add songs and arrange their order. Choose **Tags → New tag** to group albums, or use the tag button on an album. Automatic genres appear separately below your personal tags. To hide that section, turn off **Preferences → Appearance → Show genres in Tags**. Genres remain searchable. Your choice follows your account across browsers and leaves other listeners’ settings unchanged.
 
 Open a collection and select **Edit playlist** or **Edit tag** to rename it, change its contents or delete it. Deleting a collection leaves your music files intact.
 
