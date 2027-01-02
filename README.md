@@ -20,6 +20,8 @@ The command downloads the [latest installer](https://github.com/bretdstudio/cast
 2. Enter the one-time setup code, name your server and create the owner account. Keep the code private.
 3. Once signed in, browse the available folders and select **Scan this folder**. You can choose later in **Preferences → Administration → Library**.
 
+To sign in on iOS, enter the full server address and the same username and password you use in the browser. If your app shows **Sign In Manually**, choose that option. The one-time setup code is only for creating the server owner.
+
 ### USB drives and other folders
 
 Mount the drive on your Linux server. Choose it under **All locations**, use **Browse server**, or paste the full server path, such as `/media/alex/USB Music/Albums`, and select **Open**. Refresh if you just connected the drive. Choose a folder on the drive itself and confirm the scan. If you disconnect it, reconnect it at the same mount point and rescan. Casto checks the mount point, so keep it consistent.
